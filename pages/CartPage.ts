@@ -35,6 +35,7 @@ export class CartPage {
 
   /** Checks whether the cart is empty. */
   async isEmptyCartMessageVisible(): Promise<boolean> {
+    await this.emptyCartMessage.waitFor({ state: 'visible' });
     return this.emptyCartMessage.isVisible();
   }
 }

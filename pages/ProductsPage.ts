@@ -37,8 +37,12 @@ export class ProductsPage {
   /** Adds the named product to the cart. */
   async addProductToCart(productName: string): Promise<void> {
     const productCard = this.productCards.filter({ hasText: productName });
+    await productCard.scrollIntoViewIfNeeded();
     await productCard.hover();
-    await productCard.locator('.overlay-content a.add-to-cart').click();
+    const addButton = productCard.locator('.overlay-content a.add-to-cart');
+    await addButton.waitFor({ state: 'visible' });
+    await addButton.click();
+    await this.addedConfirmation.waitFor({ state: 'visible' });
   }
 
   /** Checks whether the add-to-cart confirmation is displayed. */
@@ -49,6 +53,7 @@ export class ProductsPage {
 
   /** Opens the cart from the add-to-cart confirmation. */
   async openCartFromConfirmation(): Promise<void> {
+    await this.viewCartLink.waitFor({ state: 'visible' });
     await this.viewCartLink.click();
   }
 
