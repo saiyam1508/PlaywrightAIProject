@@ -9,8 +9,7 @@ export class ContactPage {
   private readonly email: Locator;
   private readonly subject: Locator;
   private readonly message: Locator;
-  private readonly submitButton: Locator;
-  private readonly successMessage: Locator;
+  private readonly contactForm: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -20,8 +19,7 @@ export class ContactPage {
     this.email = page.locator('[data-qa="email"]');
     this.subject = page.locator('[data-qa="subject"]');
     this.message = page.locator('[data-qa="message"]');
-    this.submitButton = page.locator('[data-qa="submit-button"]');
-    this.successMessage = page.locator('.status.alert.alert-success');
+    this.contactForm = page.locator('#contact-us-form');
     this.submitSucceeded = false;
   }
 
@@ -42,13 +40,24 @@ export class ContactPage {
         response.url().includes('/contact_us') &&
         response.request().method() === 'POST',
     );
-    this.page.once('dialog', (dialog) => void dialog.accept());
-    await this.submitButton.click({ noWaitAfter: true });
+    this.page.once('dialog', (dialog) => {
+      void dialog.accept();
+    });
+    await this.contactForm.evaluate((form: HTMLFormElement) => form.requestSubmit());
     const response = await responsePromise;
-    this.submitSucceeded = response.ok();
+    if (!response.ok()) {
+      throw new Error(`Contact form submission failed with HTTP ${response.status()}.`);
+    }
+    const responseBody = await response.text();
+    if (!responseBody.includes('Success! Your details have been submitted successfully.')) {
+      throw new Error(
+        'Contact form submission returned HTTP 200 without the success confirmation.',
+      );
+    }
+    this.submitSucceeded = true;
   }
 
-  /** Checks whether the contact success message is visible. */
+  /** Checks whether the contact submission returned the success confirmation. */
   async isSuccessMessageVisible(): Promise<boolean> {
     return this.submitSucceeded;
   }

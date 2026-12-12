@@ -30,6 +30,4 @@ test('Contact Us test @master @sanity @regression @web', async ({
   await test.step('3) Verify success message', async () => {
     await expect(await contactPage.isSuccessMessageVisible()).toBeTruthy();
   });
-
-  console.log('✅ Contact form submitted successfully');
 });
