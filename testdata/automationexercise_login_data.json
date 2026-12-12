@@ -1,0 +1,14 @@
+[
+  {
+    "testName": "Invalid email and password",
+    "email": "invalid@example.invalid",
+    "password": "invalid-password",
+    "expected": "failure"
+  },
+  {
+    "testName": "Blank email and password",
+    "email": "",
+    "password": "",
+    "expected": "failure"
+  }
+]

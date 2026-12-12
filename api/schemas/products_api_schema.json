@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "automationexercise.com/api/productsList",
+  "title": "Automation Exercise Products List",
+  "type": "object",
+  "required": ["responseCode", "products"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "const": 200
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "price", "brand", "category"],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "string",
+            "pattern": "^Rs\\. \\d+$"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "category": {
+            "type": "object",
+            "required": ["usertype", "category"],
+            "properties": {
+              "usertype": {
+                "type": "object",
+                "required": ["usertype"],
+                "properties": {
+                  "usertype": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "category": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "responseCode": 200,
+      "products": [
+        {
+          "id": 1,
+          "name": "Blue Top",
+          "price": "Rs. 500",
+          "brand": "Polo",
+          "category": {
+            "usertype": {
+              "usertype": "Women"
+            },
+            "category": "Tops"
+          }
+        }
+      ]
+    }
+  ]
+}
+

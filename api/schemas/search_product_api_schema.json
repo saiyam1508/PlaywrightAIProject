@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "automationexercise.com/api/searchProduct",
+  "title": "Automation Exercise Search Product",
+  "type": "object",
+  "required": ["responseCode", "products"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "const": 200
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "./products_api_schema.json#/properties/products/items"
+      }
+    }
+  },
+  "additionalProperties": false
+}
+

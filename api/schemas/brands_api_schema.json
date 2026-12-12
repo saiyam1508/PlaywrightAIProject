@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "automationexercise.com/api/brandsList",
+  "title": "Automation Exercise Brands List",
+  "type": "object",
+  "required": ["responseCode", "brands"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "const": 200
+    },
+    "brands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "brand"],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "brand": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "responseCode": 200,
+      "brands": [
+        {
+          "id": 1,
+          "brand": "Polo"
+        },
+        {
+          "id": 2,
+          "brand": "H&M"
+        }
+      ]
+    }
+  ]
+}
+

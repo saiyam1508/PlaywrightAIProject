@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "automationexercise.com/api/verifyLogin",
+  "title": "Automation Exercise Verify Login",
+  "type": "object",
+  "required": ["responseCode", "message"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "enum": [200, 400, 404]
+    },
+    "message": {
+      "type": "string",
+      "enum": [
+        "User exists!",
+        "Bad request, email or password parameter is missing in POST request.",
+        "User not found!"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
+

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "automationexercise.com/api/account",
+  "title": "Automation Exercise Account Mutation",
+  "type": "object",
+  "required": ["responseCode", "message"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "enum": [201, 200, 400, 404, 405]
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
+

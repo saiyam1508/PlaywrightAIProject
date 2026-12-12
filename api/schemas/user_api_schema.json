@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "automationexercise.com/api/getUserDetailByEmail",
+  "title": "Automation Exercise User Detail",
+  "type": "object",
+  "required": ["responseCode", "user"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "const": 200
+    },
+    "user": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "email",
+        "title",
+        "birth_day",
+        "birth_month",
+        "birth_year",
+        "first_name",
+        "last_name",
+        "company",
+        "address1",
+        "address2",
+        "country",
+        "state",
+        "city",
+        "zipcode"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "birth_day": {
+          "type": "string"
+        },
+        "birth_month": {
+          "type": "string"
+        },
+        "birth_year": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "address1": {
+          "type": "string"
+        },
+        "address2": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "zipcode": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "responseCode": 200,
+      "user": {
+        "id": 1397672,
+        "name": "Demo",
+        "email": "demo@example.com",
+        "title": "Mr",
+        "birth_day": "10",
+        "birth_month": "5",
+        "birth_year": "1995",
+        "first_name": "John",
+        "last_name": "Doe",
+        "company": "",
+        "address1": "ABC",
+        "address2": "",
+        "country": "United States",
+        "state": "California",
+        "city": "Los Angeles",
+        "zipcode": "90001"
+      }
+    }
+  ]
+}
+

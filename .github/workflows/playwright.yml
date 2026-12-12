@@ -1,0 +1,99 @@
+name: 🎭 Playwright Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: Select test suite
+        type: choice
+        options:
+          - test:master
+          - test:sanity
+          - test:regression
+          - test:api
+          - test:web
+          - test:datadriven
+        default: test:master
+        required: true
+      browser:
+        description: Select browser
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
+        default: chromium
+        required: true
+      mode:
+        description: Run mode
+        type: choice
+        options:
+          - headless
+          - headed
+        default: headless
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Playwright tests
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    env:
+      CI: "1"
+      WEB_APP_URL: ${{ vars.WEB_APP_URL }}
+      APP_EMAIL: ${{ secrets.APP_EMAIL }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run Playwright tests
+        env:
+          TEST_SUITE: ${{ inputs.test_suite || 'test:master' }}
+          BROWSER: ${{ inputs.browser || 'chromium' }}
+          RUN_MODE: ${{ inputs.mode || 'headless' }}
+        run: |
+          suite_tag="${TEST_SUITE#test:}"
+          test_args=(--grep "@${suite_tag}" "--project=${BROWSER}" --output=test-results)
+
+          if [[ "$RUN_MODE" == "headed" ]]; then
+            xvfb-run --auto-servernum npx playwright test "${test_args[@]}" --headed
+          else
+            npx playwright test "${test_args[@]}"
+          fi
+
+      - name: Upload Playwright reports and test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results-${{ github.run_attempt }}
+          path: |
+            reports/
+            allure-results/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 30
